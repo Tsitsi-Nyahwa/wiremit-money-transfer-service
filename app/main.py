@@ -10,6 +10,7 @@ from pydantic import BaseModel, Field
 
 app = FastAPI(title="Wiremit Money Transfer Service")
 DATABASE = Path(os.getenv("DATABASE_PATH", str(Path(__file__).resolve().parent.parent / "wiremit.db")))
+SCHEMA = Path(__file__).resolve().parent.parent / "schema.sql"
 
 VALID_STATUSES = ("PENDING", "PAID", "FAILED", "CANCELLED")
 
