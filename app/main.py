@@ -40,7 +40,7 @@ def initialize_database():
 @app.on_event("startup")
 def startup():
     initialize_database()
-
+initialize_database()
 
 def calculate_fee(amount):
     amount = Decimal(str(amount))
