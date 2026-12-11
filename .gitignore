@@ -14,4 +14,7 @@ __pycache__/
 
 # Testing
 .pytest_cache/
-.coveragewiremit.db
+.coverage
+wiremit.db
+.coverage
+wiremit.db

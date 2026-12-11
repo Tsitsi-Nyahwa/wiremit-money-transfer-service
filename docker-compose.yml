@@ -1,0 +1,9 @@
+services:
+  api:
+    build: .
+    container_name: wiremit-transfer-api
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./wiremit.db:/app/wiremit.db
+    restart: unless-stopped

@@ -1,5 +1,6 @@
 
 import sqlite3
+import os
 from decimal import Decimal, ROUND_HALF_UP
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
@@ -8,9 +9,7 @@ from fastapi import FastAPI, HTTPException, Query
 from pydantic import BaseModel, Field
 
 app = FastAPI(title="Wiremit Money Transfer Service")
-
-DATABASE = Path(__file__).resolve().parent.parent / "wiremit.db"
-SCHEMA = Path(__file__).resolve().parent.parent / "schema.sql"
+DATABASE = Path(os.getenv("DATABASE_PATH", str(Path(__file__).resolve().parent.parent / "wiremit.db")))
 
 VALID_STATUSES = ("PENDING", "PAID", "FAILED", "CANCELLED")
 
