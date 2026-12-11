@@ -2,14 +2,18 @@
 import sqlite3
 import os
 from decimal import Decimal, ROUND_HALF_UP
-from datetime import datetime, timezone, timedelta
+from datetime import datetime, timezone
 from pathlib import Path
 
 from fastapi import FastAPI, HTTPException, Query
 from pydantic import BaseModel, Field
 
 app = FastAPI(title="Wiremit Money Transfer Service")
-DATABASE = Path(os.getenv("DATABASE_PATH", str(Path(__file__).resolve().parent.parent / "wiremit.db")))
+
+DATABASE = Path(os.getenv(
+    "DATABASE_PATH",
+    str(Path(__file__).resolve().parent.parent / "wiremit.db")
+))
 SCHEMA = Path(__file__).resolve().parent.parent / "schema.sql"
 
 VALID_STATUSES = ("PENDING", "PAID", "FAILED", "CANCELLED")
@@ -38,10 +42,12 @@ def startup():
     initialize_database()
 
 
-def calculate_fee(amount: Decimal) -> Decimal:
+def calculate_fee(amount):
     amount = Decimal(str(amount))
     fee = max(amount * Decimal("0.03"), Decimal("2.00"))
     return fee.quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
+
+
 class TransferRequest(BaseModel):
     customerId: int = Field(gt=0)
     recipientId: int = Field(gt=0)
